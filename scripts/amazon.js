@@ -1,7 +1,30 @@
-import{cart} from '../data/cart.js';
+import{cart, addToCart} from '../data/cart.js';
 import{products} from '../data/products.js';
 let productHtml = '';
 let timer;
+
+function UpdateCartQuantity () {
+  let cartQuantity = 0;
+  cart.forEach((item) => {
+    cartQuantity += item.quantity;
+  });
+  document.querySelector('.js-cart-quantity').innerHTML = `${cartQuantity}`;
+}
+
+function addTick(productId) {
+  document.getElementById(productId).classList.add("js-added-to-cart");
+
+  if(timer) {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      document.getElementById(productId).classList.remove("js-added-to-cart");
+    },3000);
+  }else {
+    timer = setTimeout(() => {
+      document.getElementById(productId).classList.remove("js-added-to-cart");
+    },2000);
+  }
+}
 
 products.forEach((product) => {
   productHtml += `
@@ -64,45 +87,11 @@ document.querySelectorAll('.js-add-to-cart')
     button.addEventListener('click' , () => {
       
       const productId = button.dataset.productId;
-      let matchingId ;
 
-      cart.forEach((item) => {
-        if(item.productId === productId){
-          matchingId = item;
-        }
-      });
+      addToCart(productId);
+      UpdateCartQuantity()
+      addTick(productId);
 
-      let quantity;
-      quantity = document.querySelector(`.js-quantity-selector-${productId}`).value;
-
-      if(matchingId) {
-        matchingId.quantity += Number(quantity);     
-      }else {
-        cart.push({
-          productId : productId,
-          quantity:  Number(quantity)
-        })
-      }
-
-      let cartQuantity = 0;
-
-      cart.forEach((item) => {
-        cartQuantity += item.quantity;
-      });
-
-      document.querySelector('.js-cart-quantity').innerHTML = `${cartQuantity}`;
-      document.getElementById(productId).classList.add("js-added-to-cart");
-
-      if(timer) {
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          document.getElementById(productId).classList.remove("js-added-to-cart");
-        },3000);
-      }else {
-        timer = setTimeout(() => {
-          document.getElementById(productId).classList.remove("js-added-to-cart");
-        },2000);
-      }
     })
   });
 

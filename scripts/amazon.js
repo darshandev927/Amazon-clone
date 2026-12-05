@@ -1,6 +1,6 @@
+import{cart} from '../data/cart.js';
 let productHtml = '';
 let timer;
-
 
 products.forEach((product) => {
   productHtml += `
@@ -71,15 +71,15 @@ document.querySelectorAll('.js-add-to-cart')
         }
       });
 
-      let quantity1;
-      quantity1 = document.querySelector(`.js-quantity-selector-${productId}`).value;
+      let quantity;
+      quantity = document.querySelector(`.js-quantity-selector-${productId}`).value;
 
       if(matchingId) {
-        matchingId.quantity += Number(quantity1);     
+        matchingId.quantity += Number(quantity);     
       }else {
         cart.push({
           productId : productId,
-          quantity:  Number(quantity1)
+          quantity:  Number(quantity)
         })
       }
 
@@ -100,7 +100,7 @@ document.querySelectorAll('.js-add-to-cart')
       }else {
         timer = setTimeout(() => {
           document.getElementById(productId).classList.remove("js-added-to-cart");
-        },3000);
+        },2000);
       }
     })
   });

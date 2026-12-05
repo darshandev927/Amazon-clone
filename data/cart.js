@@ -1,3 +1,1 @@
-let cart = [
-  
-];
+let cart = [];

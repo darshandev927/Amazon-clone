@@ -1,7 +1,11 @@
 import{cart, addToCart} from '../data/cart.js';
 import{products} from '../data/products.js';
+
+
 let productHtml = '';
 let timer;
+let quantity;
+console.log(cart);
 
 function UpdateCartQuantity () {
   let cartQuantity = 0;
@@ -9,6 +13,8 @@ function UpdateCartQuantity () {
     cartQuantity += item.quantity;
   });
   document.querySelector('.js-cart-quantity').innerHTML = `${cartQuantity}`;
+  quantity = cartQuantity;
+  console.log(quantity);
 }
 
 function addTick(productId) {
@@ -83,7 +89,7 @@ products.forEach((product) => {
 document.querySelector('.js-product-grid').innerHTML = productHtml;
 
 document.querySelectorAll('.js-add-to-cart')
-  .forEach((button) => {
+  .forEach( button => {
     button.addEventListener('click' , () => {
       
       const productId = button.dataset.productId;
@@ -91,7 +97,6 @@ document.querySelectorAll('.js-add-to-cart')
       addToCart(productId);
       UpdateCartQuantity()
       addTick(productId);
-
     })
   });
 

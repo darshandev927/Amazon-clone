@@ -1,11 +1,9 @@
 import{cart, addToCart} from '../data/cart.js';
 import{products} from '../data/products.js';
 
-
 let productHtml = '';
 let timer;
 let quantity;
-console.log(cart);
 
 function UpdateCartQuantity () {
   let cartQuantity = 0;

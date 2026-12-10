@@ -40,7 +40,6 @@ export function removeFromCart (productId) {
   });
   cart = temp;
 }
-console.log(cart);
 
 
 

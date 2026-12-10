@@ -10,6 +10,7 @@ document.querySelectorAll('.delete-quantity-link').
       const producId = deleteButton.dataset.productId;
       console.log(producId);
       removeFromCart(producId);
+      updateHtml();
     })
   });
 
@@ -102,7 +103,6 @@ cart.forEach( (cartItem) => {
   }
   });
 });
-console.log(cartHtml);
 document.querySelector('.order-summary').innerHTML = cartHtml;
 }
 

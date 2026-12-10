@@ -4,15 +4,7 @@ let cartHtml = '';
 
 updateHtml();
 
-document.querySelectorAll('.delete-quantity-link').
-  forEach( deleteButton => {
-    deleteButton.addEventListener('click' , () => {
-      const producId = deleteButton.dataset.productId;
-      console.log(producId);
-      removeFromCart(producId);
-      updateHtml();
-    })
-  });
+
 
 function updateHtml() {
   cartHtml = '';
@@ -104,6 +96,15 @@ cart.forEach( (cartItem) => {
   });
 });
   document.querySelector('.order-summary').innerHTML = cartHtml;
+document.querySelectorAll('.delete-quantity-link').
+  forEach( deleteButton => {
+    deleteButton.addEventListener('click' , () => {
+      const producId = deleteButton.dataset.productId;
+      console.log(producId);
+      removeFromCart(producId);
+      updateHtml();
+    })
+  });
 }
 
 

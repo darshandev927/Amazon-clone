@@ -28,7 +28,6 @@ export function addToCart(productId) {
       quantity:  Number(quantity)
     })
   }
-  console.log(cart);
 }
 
 export function removeFromCart (productId) {

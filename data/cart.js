@@ -34,8 +34,9 @@ export function removeFromCart (productId) {
   saveToStorage();
 }
 
-function saveToStorage () {
+export function saveToStorage (quantity) {
   localStorage.setItem('select',JSON.stringify(cart));
+  localStorage.setItem('quantity', JSON.stringify(quantity));
 }
 
 

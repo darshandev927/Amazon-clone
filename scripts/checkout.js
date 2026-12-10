@@ -2,13 +2,8 @@ import{cart,removeFromCart} from '../data/cart.js';
 import { products } from '../data/products.js';
 let cartHtml = '';
 
-updateHtml();
-
-
-
-function updateHtml() {
-  cartHtml = '';
-cart.forEach( (cartItem) => {
+cartHtml = '';
+  cart.forEach( (cartItem) => {
   let productId = cartItem.productId;
   let matchingProduct = [];
   products.forEach( (product) => {
@@ -16,7 +11,7 @@ cart.forEach( (cartItem) => {
   if(product.id === productId) {
     matchingProduct = product;
       cartHtml += `
-      <div class="cart-item-container">
+      <div class="cart-item-container js-cart-container-${matchingProduct.id}">
             <div class="delivery-date">
               Delivery date: Tuesday, June 21
             </div>
@@ -95,22 +90,22 @@ cart.forEach( (cartItem) => {
   }
   });
 });
-  document.querySelector('.order-summary').innerHTML = cartHtml;
+  
+document.querySelector('.order-summary').innerHTML = cartHtml;
+
 document.querySelectorAll('.delete-quantity-link').
   forEach( deleteButton => {
     deleteButton.addEventListener('click' , () => {
       const producId = deleteButton.dataset.productId;
-      console.log(producId);
       removeFromCart(producId);
-      updateHtml();
-      
+      const pro = document.querySelector(`.js-cart-container-${producId}`);
+      pro.remove();
+      updateQuantity();
     })
   });
+  
+updateQuantity();
+
+function updateQuantity () {
+  document.querySelector('.js-quantity').innerHTML = JSON.parse(localStorage.getItem('quantity'));
 }
-
-
-
-
-
-
-

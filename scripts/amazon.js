@@ -1,9 +1,8 @@
-import{cart, addToCart} from '../data/cart.js';
+import{cart, addToCart , saveToStorage } from '../data/cart.js';
 import{products} from '../data/products.js';
 
 let productHtml = '';
 let timer;
-let quantity;
 
 function UpdateCartQuantity () {
   let cartQuantity = 0;
@@ -11,8 +10,7 @@ function UpdateCartQuantity () {
     cartQuantity += item.quantity;
   });
   document.querySelector('.js-cart-quantity').innerHTML = `${cartQuantity}`;
-  quantity = cartQuantity;
-  console.log(quantity);
+  saveToStorage(cartQuantity);
 }
 
 function addTick(productId) {

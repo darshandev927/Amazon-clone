@@ -2,6 +2,18 @@ import{cart,removeFromCart} from '../data/cart.js';
 import { products } from '../data/products.js';
 let cartHtml = '';
 
+updateHtml();
+
+document.querySelectorAll('.delete-quantity-link').
+  forEach( deleteButton => {
+    deleteButton.addEventListener('click' , () => {
+      const producId = deleteButton.dataset.productId;
+      console.log(producId);
+      removeFromCart(producId);
+    })
+  });
+
+function updateHtml() {
 cart.forEach( (cartItem) => {
   let productId = cartItem.productId;
   let matchingProduct = [];
@@ -92,16 +104,7 @@ cart.forEach( (cartItem) => {
 });
 console.log(cartHtml);
 document.querySelector('.order-summary').innerHTML = cartHtml;
-
-
-document.querySelectorAll('.delete-quantity-link').
-  forEach( deleteButton => {
-    deleteButton.addEventListener('click' , () => {
-      const producId = deleteButton.dataset.productId;
-      console.log(producId);
-      removeFromCart(producId);
-    })
-  });
+}
 
 
 

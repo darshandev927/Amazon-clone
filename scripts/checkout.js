@@ -103,7 +103,7 @@ document.querySelectorAll('.delete-quantity-link').
       console.log(producId);
       removeFromCart(producId);
       updateHtml();
-      console.log('Testing');
+      
     })
   });
 }

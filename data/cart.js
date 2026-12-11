@@ -1,6 +1,7 @@
-export let cart =JSON.parse(localStorage.getItem('select')) ;
+export let cart = JSON.parse(localStorage.getItem('select')) ;
 
 export function addToCart(productId) {
+
   let matchingId ;
 
   cart.forEach((item) => {
@@ -20,7 +21,6 @@ export function addToCart(productId) {
       quantity:  Number(quantity)
     })
   }
-  saveToStorage();
 }
 
 export function removeFromCart (productId) {
@@ -31,13 +31,8 @@ export function removeFromCart (productId) {
     }
   });
   cart = temp;
-  saveToStorage();
 }
 
-export function saveToStorage (quantity) {
-  localStorage.setItem('select',JSON.stringify(cart));
-  localStorage.setItem('quantity', JSON.stringify(quantity));
-}
 
 
 

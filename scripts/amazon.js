@@ -1,17 +1,9 @@
-import{cart, addToCart , saveToStorage } from '../data/cart.js';
+import{addToCart } from '../data/cart.js';
 import{products} from '../data/products.js';
+import { UpdateCartQuantity } from './utis.js';
 
 let productHtml = '';
 let timer;
-
-function UpdateCartQuantity () {
-  let cartQuantity = 0;
-  cart.forEach((item) => {
-    cartQuantity += item.quantity;
-  });
-  document.querySelector('.js-cart-quantity').innerHTML = `${cartQuantity}`;
-  saveToStorage(cartQuantity);
-}
 
 function addTick(productId) {
   document.getElementById(productId).classList.add("js-added-to-cart");
@@ -95,5 +87,7 @@ document.querySelectorAll('.js-add-to-cart')
       addTick(productId);
     })
   });
+
+  document.querySelector('.js-cart-quantity').innerHTML = `${JSON.parse(localStorage.getItem('quantity'))}`;
 
 

@@ -1,8 +1,9 @@
-import{cart,removeFromCart} from '../data/cart.js';
+import{ cart,removeFromCart } from '../data/cart.js';
 import { products } from '../data/products.js';
+import { UpdateCartQuantity } from './utis.js';
+
 let cartHtml = '';
 
-cartHtml = '';
   cart.forEach( (cartItem) => {
   let productId = cartItem.productId;
   let matchingProduct = [];
@@ -90,7 +91,7 @@ cartHtml = '';
   }
   });
 });
-  
+
 document.querySelector('.order-summary').innerHTML = cartHtml;
 
 document.querySelectorAll('.delete-quantity-link').
@@ -98,8 +99,8 @@ document.querySelectorAll('.delete-quantity-link').
     deleteButton.addEventListener('click' , () => {
       const producId = deleteButton.dataset.productId;
       removeFromCart(producId);
-      const pro = document.querySelector(`.js-cart-container-${producId}`);
-      pro.remove();
+      document.querySelector(`.js-cart-container-${producId}`).remove();
+      UpdateCartQuantity();
       updateQuantity();
     })
   });
